@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disk Scheduling Simulator</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="brand">OS<span>LAB</span></div><div><p class="eyebrow">PLATFORM TECHNOLOGIES · TOPIC 04</p><h1>Disk Scheduling Simulator</h1><p class="sub">Explore how operating systems organize disk I/O requests.</p></div></header>
+<main>
+<section class="panel input-panel"><div class="section-title"><div><p class="eyebrow">SIMULATION SETUP</p><h2>Disk configuration</h2></div><span class="tag">Python backend</span></div>
+<form id="sim-form">
+ <div class="fields">
+  <label>Initial head position<input id="head" type="number" value="53" required></label>
+  <label>Minimum cylinder<input id="min" type="number" value="0" required></label>
+  <label>Maximum cylinder<input id="max" type="number" value="199" required></label>
+  <label>Initial SCAN direction<select id="direction"><option value="right">Right (toward higher cylinders)</option><option value="left">Left (toward lower cylinders)</option></select></label>
+ </div>
+ <label class="queue-label">Request queue <span>Separate cylinder numbers with commas</span><textarea id="requests" rows="2" required>98, 183, 37, 122, 14, 124, 65, 67</textarea></label>
+ <div class="actions"><button type="submit" id="run">▶ Run simulation</button><button type="button" class="secondary" id="reset">Reset sample</button></div>
+ <p id="error" role="alert"></p>
+</form></section>
+<section class="results-head"><div><p class="eyebrow">COMPUTATION RESULTS</p><h2>Algorithm comparison</h2></div><p>Lower total movement means less head travel.</p></section>
+<div id="results" class="results-grid"><div class="empty panel">Configure the disk and run a simulation to see the results.</div></div>
+<section class="panel note"><h3>How to read the results</h3><p><b>Service sequence</b> is the order in which requests are handled. <b>Movement</b> is the absolute difference between consecutive head positions. <b>Total head movement</b> is the sum of all movement steps, measured in cylinders.</p><p>SCAN travels to the selected disk boundary before reversing direction, as specified in the project guidelines.</p></section>
+<footer>Disk Scheduling Simulator · Educational project · FCFS / SSTF / SCAN</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
